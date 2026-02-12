@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday My Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #4a0404; --gold: #d4af37; --pink: #ff748c; }
+        body { background: radial-gradient(circle, #2c040c 0%, #000000 100%); color: white; font-family: 'Playfair Display', serif; overflow-x: hidden; margin: 0; touch-action: manipulation; }
+        .handwritten { font-family: 'Dancing Script', cursive; }
+        .page { display: none; min-height: 100vh; width: 100%; padding: 1rem; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .active { display: flex; animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+
+        /* Custom Modal */
+        #custom-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 85%; max-width: 320px; background: linear-gradient(135deg, #5a0b1e 0%, #831029 100%); border: 2px solid var(--gold); border-radius: 20px; padding: 20px; box-shadow: 0 0 30px rgba(0,0,0,0.8); text-align: center; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999; }
+
+        /* Cake & Candles */
+        .cake-wrap { transform: scale(0.65); margin-bottom: -15px; }
+        .cake { position: relative; width: 180px; height: 100px; background: #4d2d18; border-radius: 10px 10px 0 0; border-bottom: 5px solid #331a0d; }
+        .candle { position: absolute; width: 4px; height: 25px; background: linear-gradient(to top, #ff9a9e, #fad0c4); top: -25px; }
+        .flame { position: absolute; top: -12px; left: -2px; width: 8px; height: 15px; background: radial-gradient(ellipse at bottom, #fff6a9 0%, #ff9d00 100%); border-radius: 50% 50% 20% 20%; animation: flicker 0.1s infinite alternate; }
+        @keyframes flicker { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+
+        /* Quiz Styling */
+        .quiz-container { width: 100%; max-width: 340px; text-align: left; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; border: 1px solid rgba(212, 175, 55, 0.3); }
+        .quiz-item { margin-bottom: 15px; }
+        .quiz-question { font-size: 13px; line-height: 1.4; margin-bottom: 5px; color: #f3f4f6; }
+        .quiz-input { background: white; color: black; border-radius: 8px; padding: 8px 12px; width: 100%; font-weight: bold; text-transform: uppercase; border: 2px solid transparent; outline: none; font-size: 14px; }
+        .quiz-input:focus { border-color: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+        .btn-gold { background: var(--gold); color: black; padding: 12px 24px; border-radius: 50px; font-weight: bold; width: 100%; max-width: 250px; margin-top: 15px; }
+        .heart { position: fixed; color: rgba(255, 116, 140, 0.4); animation: float 5s linear infinite; pointer-events: none; z-index: -1; }
+        @keyframes float { from { transform: translateY(110vh); } to { transform: translateY(-10vh); } }
+        
+        .truck-container { width: 100%; height: 60px; position: relative; overflow: hidden; }
+        .truck { font-size: 3rem; position: absolute; left: -100px; transition: left 3s ease-out; }
+        .truck.arrived { left: calc(50% - 30px); }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <div class="modal-overlay" id="overlay"></div>
+    <div id="custom-modal">
+        <div id="modal-icon" class="text-4xl mb-2">✨</div>
+        <p id="modal-text" class="text-lg mb-4 font-semibold"></p>
+        <button onclick="closeModal()" class="btn-gold" style="width: auto;">Close</button>
+    </div>
+
+    <div id="page1" class="page active">
+        <div class="cake-wrap"><div class="cake"><div id="candles"></div></div></div>
+        <h1 class="text-lg mt-6 px-4">“29 candles for the 29th birthday of my sweetheart, since I am unable to celebrate it with you in person.”</h1>
+        <div class="mt-8 bg-black/40 p-5 rounded-2xl border border-white/20 w-full max-w-[280px]">
+            <label class="block mb-1 text-gold font-bold">Enter Password</label>
+            <input type="tel" id="pw" class="text-black p-3 rounded-xl text-center mb-1 w-full" placeholder="DDMMYYYY">
+            <p class="text-[10px] italic opacity-70 mb-2">Hint: Our wedding date (DDMMYYYY)</p>
+            <button onclick="checkPassword()" class="btn-gold">Unlock My Love</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <h2 class="handwritten text-4xl mb-4 text-pink-300">Dear Husband,</h2>
+        <div class="handwritten text-xl leading-relaxed mb-6 px-4 max-h-[40vh] overflow-y-auto">
+            Happiest birthday to all of my todays and tomorrows. <br><br>
+            I love you for all that you are, all that you have been, and all that you are yet to be. 
+            Wherever life takes us, I want us to go there hand in hand.
+        </div>
+        <p class="mb-4">Do you love me?</p>
+        <div class="flex gap-4"><button onclick="nextPage(3)" class="bg-green-600 px-8 py-3 rounded-full font-bold">Yes</button>
+        <button onclick="showModal('😌', 'Loving me is the only option you have!')" class="bg-gray-600 px-8 py-3 rounded-full font-bold">No</button></div>
+    </div>
+
+    <div id="page3" class="page">
+        <div id="reasons-header">
+            <h2 class="text-2xl mb-4 text-gold">9 Reasons Why I Love You</h2>
+            <div id="box-grid" class="grid grid-cols-3 gap-3 mb-6"></div>
+        </div>
+
+        <div id="truck-area" class="hidden w-full">
+            <h2 class="handwritten text-4xl mb-4 text-gold">Enjoy your gifts!</h2>
+            <div class="truck-container"><div id="truck" class="truck">🚚</div></div>
+            <div id="gifts-settled" class="flex flex-wrap justify-center gap-2 opacity-0 transition-opacity duration-1000 mt-4">
+                <button onclick="showModal('🤗', 'A virtual hug!')" class="bg-red-500 w-[50px] h-[50px] rounded-xl flex items-center justify-center">🎁</button>
+                <button onclick="showModal('💋', 'A kiss surprise! 💋')" class="bg-blue-500 w-[50px] h-[50px] rounded-xl flex items-center justify-center">🎁</button>
+                <button onclick="showModal('🏠', 'Special present in Vadodara.')" class="bg-green-500 w-[50px] h-[50px] rounded-xl flex items-center justify-center">🎁</button>
+                <button onclick="showModal('🥂', 'Intimacy date in Jaipur.')" class="bg-yellow-500 w-[50px] h-[50px] rounded-xl flex items-center justify-center">🎁</button>
+                <button onclick="showModal('😂', 'I am your forever gift!')" class="bg-purple-500 w-[50px] h-[50px] rounded-xl flex items-center justify-center">🎁</button>
+            </div>
+            <button id="btn-next-fun" class="hidden btn-gold mt-6" onclick="nextPage(4)">Move to Fun Activities 🎉</button>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <h2 class="text-xl text-gold mb-4">Complete the Sentences ❤️</h2>
+        <div class="quiz-container">
+            <div class="quiz-item"><p class="quiz-question">1. From packing bags to chasing new places, we love to ______ (6 letters, starts with T)</p><input type="text" id="q1" class="quiz-input" placeholder="T _ _ _ _ _"></div>
+            <div class="quiz-item"><p class="quiz-question">2. We both love to do this in our free time. (3 letters, starts with A)</p><input type="text" id="q2" class="quiz-input" placeholder="A _ _"></div>
+            <div class="quiz-item"><p class="quiz-question">3. No matter what, we always find a reason to do this together. (5 letters, starts with L)</p><input type="text" id="q3" class="quiz-input" placeholder="L _ _ _ _"></div>
+            <div class="quiz-item"><p class="quiz-question">4. Which cuisine I tried with you and now I love it… (6 letters, starts with K)</p><input type="text" id="q4" class="quiz-input" placeholder="K _ _ _ _ _"></div>
+            <div class="quiz-item"><p class="quiz-question">5. The most peaceful place is doing this side by side. (5 letters, starts with S)</p><input type="text" id="q5" class="quiz-input" placeholder="S _ _ _ _"></div>
+            <div class="quiz-item"><p class="quiz-question">6. Midnight things we can do till 3 AM. (5 letters, starts with T 😌)</p><input type="text" id="q6" class="quiz-input" placeholder="T _ _ _ _"></div>
+        </div>
+        <button onclick="checkQuiz()" class="btn-gold">Check Answers</button>
+    </div>
+
+    <div id="page5" class="page">
+        <div class="handwritten text-2xl px-4 space-y-4">
+            <p>I hope you loved it, my love.</p>
+            <p class="text-pink-400 text-3xl">I love you soooo muchhh………</p>
+        </div>
+        <button onclick="showModal('😜', 'You don’t have any other option! 😂')" class="btn-gold mt-10">Do you love me? Yes</button>
+    </div>
+
+    <script>
+        const ctn = document.getElementById('candles');
+        for(let i=0; i<29; i++) {
+            let c = document.createElement('div'); c.className = 'candle'; c.style.left = (i * 6) + 'px';
+            c.innerHTML = '<div class="flame"></div>'; ctn.appendChild(c);
+        }
+
+        function showModal(icon, text) {
+            document.getElementById('modal-icon').innerText = icon; document.getElementById('modal-text').innerText = text;
+            document.getElementById('overlay').style.display = 'block'; document.getElementById('custom-modal').style.display = 'block';
+        }
+        function closeModal() { document.getElementById('overlay').style.display = 'none'; document.getElementById('custom-modal').style.display = 'none'; }
+
+        function checkPassword() {
+            if(document.getElementById('pw').value === "23052025") { document.getElementById('bgMusic').play(); nextPage(2); }
+            else { showModal('❌', 'Wrong date, try again!'); }
+        }
+
+        function nextPage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + n).classList.add('active');
+            if(n===3) loadBoxes();
+        }
+
+        function loadBoxes() {
+            const grid = document.getElementById('box-grid'); grid.innerHTML = ''; let opened = 0;
+            const reasons = ["Your laugh", "Your heart", "Your eyes", "Your soul", "Our talks", "Your care", "Your smile", "Your support", "Our bond"];
+            reasons.forEach(r => {
+                let b = document.createElement('div'); b.className = 'w-[70px] h-[70px] bg-pink-800 border border-gold rounded-xl flex items-center justify-center cursor-pointer'; b.innerHTML = '❤️';
+                b.onclick = () => { showModal('💖', r); b.style.visibility = 'hidden'; opened++; if(opened === 9) startTruck(); };
+                grid.appendChild(b);
+            });
+        }
+
+        function startTruck() {
+            // Remove the reasons section entirely
+            document.getElementById('reasons-header').style.display = 'none';
+            // Show truck area
+            document.getElementById('truck-area').classList.remove('hidden');
+            setTimeout(() => { 
+                document.getElementById('truck').classList.add('arrived'); 
+                setTimeout(() => { 
+                    document.getElementById('gifts-settled').classList.remove('opacity-0'); 
+                    document.getElementById('btn-next-fun').classList.remove('hidden'); 
+                }, 3100); 
+            }, 500);
+        }
+
+        function checkQuiz() {
+            const getV = (id) => document.getElementById(id).value.trim().toUpperCase();
+            if(getV('q1')==="TRAVEL" && getV('q2')==="ART" && getV('q3')==="LAUGH" && getV('q4')==="KOREAN" && getV('q5')==="SLEEP" && getV('q6')==="TALKS") {
+                showModal('🎉', 'Move to next page'); setTimeout(() => nextPage(5), 2000);
+            } else { showModal('🤔', 'Check your answers again, love!'); }
+        }
+
+        setInterval(() => {
+            const h = document.createElement('div'); h.className = 'heart'; h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(h); setTimeout(() => h.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
